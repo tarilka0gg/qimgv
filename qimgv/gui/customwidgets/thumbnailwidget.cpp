@@ -204,7 +204,9 @@ void ThumbnailWidget::paint(QPainter *painter, const QStyleOptionGraphicsItem *o
             if(isHovered())
                 drawHoverHighlight(painter);
         }
-        if(thumbStyle != THUMB_SIMPLE)
+        if(thumbnail->info() == "Folder") // local patch: folder name band on the tile
+            drawFolderName(painter);
+        else if(thumbStyle != THUMB_SIMPLE)
             drawLabel(painter);
     }
     if(isDropHovered())
@@ -244,12 +246,21 @@ void ThumbnailWidget::drawHoverHighlight(QPainter *painter) {
     painter->setCompositionMode(mode);
 }
 
+void ThumbnailWidget::drawFolderName(QPainter *painter) {
+    // local patch: semi-transparent band across the bottom of the thumbnail square, folder name centered
+    int h = textHeight + 8;
+    QRect square(padding + marginX, padding + marginY, mThumbnailSize, mThumbnailSize);
+    QRect band(square.left(), square.bottom() - h + 1, square.width(), h);
+    painter->fillRect(band, QColor(0, 0, 0, 150));
+    drawSingleLineText(painter, band.adjusted(4, 0, -4, 0), thumbnail->name(), QColor(235, 230, 220));
+}
 void ThumbnailWidget::drawLabel(QPainter *painter) {
     if(thumbnail) {
         drawSingleLineText(painter, nameRect, thumbnail->name(), settings->colorScheme().text_hc2);
         auto op = painter->opacity();
         painter->setOpacity(op * 0.62f);
-        drawSingleLineText(painter, infoRect, thumbnail->info(), settings->colorScheme().text_hc2);
+        if(thumbnail->info() != "Folder") // local patch: folder tiles show just the name
+            drawSingleLineText(painter, infoRect, thumbnail->info(), settings->colorScheme().text_hc2);
         painter->setOpacity(op);
     }
 }

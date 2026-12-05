@@ -108,7 +108,7 @@ FolderView::FolderView(QWidget *parent) :
 
 void FolderView::readSettings() {
     ui->thumbnailGrid->setThumbnailSize(settings->folderViewIconSize());
-    ui->thumbnailGrid->setShowLabels((settings->folderViewMode() != FV_SIMPLE));
+    ui->thumbnailGrid->setShowLabels(false); // local patch: no label space; folder names drawn on the tile
     ui->togglePlacesPanelButton->setChecked(settings->placesPanel());
 
     setPlacesPanel(settings->placesPanel());
@@ -182,7 +182,7 @@ void FolderView::onOptionsPopupDismissed() {
 
 void FolderView::onViewModeSelected(FolderViewMode mode) {
     settings->setFolderViewMode(mode);
-    ui->thumbnailGrid->setShowLabels((settings->folderViewMode() != FV_SIMPLE));
+    ui->thumbnailGrid->setShowLabels(false); // local patch: no label space; folder names drawn on the tile
     emit showFoldersChanged((mode == FV_EXT_FOLDERS));
 }
 

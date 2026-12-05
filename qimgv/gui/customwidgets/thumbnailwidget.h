@@ -62,6 +62,7 @@ protected:
     void drawHoverBg(QPainter *painter);
     void drawHoverHighlight(QPainter *painter);
     void drawLabel(QPainter *painter);
+    void drawFolderName(QPainter *painter); // local patch
     void drawDropHover(QPainter *painter);
     void drawSingleLineText(QPainter *painter, QRect rect, QString text, const QColor &color);
     void hoverEnterEvent(QGraphicsSceneHoverEvent *event) override;

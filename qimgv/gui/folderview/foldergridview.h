@@ -39,6 +39,10 @@ public slots:
     virtual void setDragHover(int index);
 
 private:
+    // local patch: user-chosen size; tiles are grown from it to fill the row width
+    int mBaseSize = 120;
+    int fittedThumbnailSize(int base);
+    bool applyFittedSize();
     FlowLayout *flowLayout;
     QGraphicsWidget holderWidget;
     int shiftedCol;
